@@ -1,0 +1,119 @@
+.medicine-body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffd6e8, #b5fffc);
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+}
+
+.logo {
+  color: #ff6f91;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+
+.medicine-section {
+  max-width: 600px;
+  background: #fff;
+  margin: 40px auto;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.medicine-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.medicine-form input {
+  padding: 10px;
+  border: 2px solid #ffb3c6;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.btn {
+  background-color: #ff6f91;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 25px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #ff8fa3;
+  transform: scale(1.05);
+}
+
+.success {
+  color: green;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.table-title {
+  margin-top: 40px;
+  color: #ff6f91;
+  font-size: 1.4rem;
+}
+
+.medicine-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.medicine-table th {
+  background-color: #ff6f91;
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.medicine-table td {
+  padding: 10px;
+  background-color: #fff;
+  border-bottom: 1px solid #ffe6f0;
+}
+
+.medicine-table tr:nth-child(even) td {
+  background-color: #fff6fa;
+}
+
+.btn-delete {
+  background-color: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+.btn-delete:hover {
+  background-color: #ff1a40;
+  transform: scale(1.05);
+}

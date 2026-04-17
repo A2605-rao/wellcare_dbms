@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Tracker | WellCare</title>
+  <link rel="stylesheet" href="/static/medicine.css">
+</head>
+<body class="medicine-body">
+
+  <header>
+    <h1 class="logo">🌷 WellCare</h1>
+    <nav>
+      <a href="/dashboard">🏠 Dashboard</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <section class="medicine-section">
+    <h2>💊 Medicine Tracker</h2>
+    <p>Keep track of your medicines and never miss a dose 💖</p>
+
+    <!-- Add Medicine Form -->
+    <form class="medicine-form" method="POST" action="/medicine">
+      <label for="medicine">Medicine Name</label>
+      <input type="text" id="medicine" name="medicine" placeholder="Enter medicine name" required>
+
+      <label for="time">Time </label>
+      <input type="time" id="time" name="time"  required>
+
+      <label for="notes">Notes</label>
+      <input type="text" id="notes" name="notes" placeholder="E.g., After breakfast">
+
+      <button type="submit" class="btn">Add Medicine</button>
+    </form>
+
+    {% if message %}
+      <p class="success">{{ message }}</p>
+    {% endif %}
+
+    <!-- Medicines Table -->
+    {% if medicines %}
+    <h3 class="table-title">📋 Your Medicines</h3>
+    <table class="medicine-table">
+      <tr>
+        <th>Medicine</th>
+        <th>Time</th>
+        <th>Notes</th>
+        <th>Action</th>
+      </tr>
+      {% for med in medicines %}
+      <tr>
+        <td>{{ med[1] }}</td>
+        <td>{{ med[2] }}</td>
+        <td>{{ med[3] }}</td>
+        <td>
+          <form method="POST" action="/delete_medicine" style="display:inline;">
+            <input type="hidden" name="medicine_id" value="{{ med[0] }}">
+            <button type="submit" class="btn btn-delete">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </section>
+
+  <!-- JS for Reminders -->
+  <script type="application/javascript">
+  // Pass medicines safely from Flask → JS
+  const medicinesData = JSON.parse('{{ medicines | tojson | safe }}');
+
+  medicinesData.forEach(med => {
+    const [id, name, timeStr, notes] = med;
+
+    let [hours, minutes] = timeStr.split(':').map(Number);
+    const now = new Date();
+    const target = new Date();
+    target.setHours(hours, minutes, 0, 0);
+
+    const diff = target - now;
+
+    if (diff > 0) {
+      setTimeout(() => {
+        alert(`⏰ Time to take your medicine: ${name}`);
+      }, diff);
+    }
+  });
+</script>
+
+</body>
+</html>

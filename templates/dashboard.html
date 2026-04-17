@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | WellCare</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body class="dashboard-body">
+  <header class="header">
+    <h1 class="logo">🌷 WellCare</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/logout" class="logout-btn">Logout</a>
+    </nav>
+  </header>
+
+  <section class="dashboard-container">
+    <h2>Welcome, {{ username }} </h2>
+    <p>Choose your wellness tool below:</p>
+
+    <div class="dashboard-grid">
+      <a href="/diet" class="card">
+        <h3>🥗 Diet Planner</h3>
+        <p>Plan your balanced meals for the week.</p>
+      </a>
+
+      <a href="/medicine" class="card">
+        <h3>💊 Medicine Tracker</h3>
+        <p>Never miss your medications again.</p>
+      </a>
+
+      <a href="/health_records" class="card">
+        <h3>📅 Appointments & Reports</h3>
+        <p>Track your appointment and save reports.</p>
+      </a>
+      
+    </div>
+  </section>
+</body>
+</html>

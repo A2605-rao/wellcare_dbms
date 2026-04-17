@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diet Planner | WellCare</title>
+  <link rel="stylesheet" href="/static/diet.css">
+</head>
+<body class="diet-body">
+  <header>
+    <h1 class="logo">🌷 WellCare</h1>
+    <nav>
+      <a href="/dashboard">🏠 Dashboard</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </header>
+
+  <section class="diet-section">
+    <h2>🥗 Personalized Diet Planner</h2>
+    <p>Plan your meals and maintain a balanced diet every day </p>
+
+    <!-- CREATE NEW DIET ENTRY -->
+    <form class="diet-form" method="POST" action="/diet">
+      <label for="day">Select Day:</label>
+      <select id="day" name="day">
+        <option>Monday</option>
+        <option>Tuesday</option>
+        <option>Wednesday</option>
+        <option>Thursday</option>
+        <option>Friday</option>
+        <option>Saturday</option>
+        <option>Sunday</option>
+      </select>
+
+      <label for="breakfast">Breakfast</label>
+      <input type="text" id="breakfast" name="breakfast" placeholder="E.g., Oats, milk, fruits">
+
+      <label for="lunch">Lunch</label>
+      <input type="text" id="lunch" name="lunch" placeholder="E.g., Rice, dal, vegetables">
+
+      <label for="dinner">Dinner</label>
+      <input type="text" id="dinner" name="dinner" placeholder="E.g., Soup, chapati, salad">
+
+      <button type="submit" class="btn">Save Plan</button>
+    </form>
+
+    {% if message %}
+      <p class="success">{{ message }}</p>
+    {% endif %}
+
+    {% if plans %}
+    <h3 class="table-title">🍽️ Your Weekly Diet Plan</h3>
+
+    <table class="diet-table">
+      <tr>
+        <th>Day</th>
+        <th>Breakfast</th>
+        <th>Lunch</th>
+        <th>Dinner</th>
+        <th>Actions</th>
+      </tr>
+
+      {% for p in plans %}
+      <!-- DISPLAY ROW -->
+      <tr id="row-{{ p[0] }}">
+        <td>{{ p[1] }}</td>
+        <td>{{ p[2] }}</td>
+        <td>{{ p[3] }}</td>
+        <td>{{ p[4] }}</td>
+        <td id="action-{{ p[0] }}">
+          <button class="btn" onclick="editDiet('{{ p[0] }}')"> Update</button>
+          <form action="/delete_diet/{{ p[0] }}" method="POST" style="display:inline;">
+            <button class="btn btn-danger"> Delete</button>
+          </form>
+        </td>
+      </tr>
+
+      <!-- EDIT ROW -->
+      <tr id="edit-row-{{ p[0] }}" style="display:none;">
+        <form method="POST" action="/update_diet">
+          <input type="hidden" name="id" value="{{ p[0] }}">
+
+          <td><input name="day" value="{{ p[1] }}"></td>
+          <td><input name="breakfast" value="{{ p[2] }}"></td>
+          <td><input name="lunch" value="{{ p[3] }}"></td>
+          <td><input name="dinner" value="{{ p[4] }}"></td>
+
+          <td>
+            <button type="submit" class="btn">Save</button>
+            <button type="button" class="btn cancel" onclick="cancelEdit('{{ p[0] }}')">Cancel</button>
+          </td>
+        </form>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </section>
+
+  <script>
+    function editDiet(id) {
+      document.getElementById("edit-row-" + id).style.display = "table-row";
+      document.getElementById("row-" + id).style.display = "none";
+    }
+
+    function cancelEdit(id) {
+      document.getElementById("edit-row-" + id).style.display = "none";
+      document.getElementById("row-" + id).style.display = "table-row";
+    }
+  </script>
+</body>
+</html>

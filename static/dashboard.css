@@ -1,0 +1,91 @@
+/* General Page Style */
+body.dashboard-body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffd6e8 0%, #b5fffc 100%);
+  margin: 0;
+  padding: 0;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header .logo {
+  font-size: 1.8rem;
+  color: #ff5fa2;
+}
+
+header nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #ff5fa2;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+header nav a:hover {
+  color: #0077ff;
+}
+
+/* Dashboard Content */
+.dashboard-container {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.dashboard-container h2 {
+  color: #ff4fa3;
+  font-size: 2rem;
+}
+
+.dashboard-container p {
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+}
+
+/* Dashboard Grid (4 in a row) */
+.dashboard-grid {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 25px;
+  flex-wrap: nowrap; /* keeps all 4 in one line */
+  padding: 0 40px;
+  overflow-x: auto; /* scrolls horizontally if screen is small */
+}
+
+.card {
+  background: white;
+  border-radius: 20px;
+  width: 220px;
+  padding: 25px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-decoration: none;
+  color: #333;
+}
+
+.card h3 {
+  color: #007bff;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  background: linear-gradient(135deg, #b4e4a6, #a2c5eb);
+}

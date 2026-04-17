@@ -1,0 +1,140 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffd6e8 0%, #b5fffc 100%);
+  color: #333;
+  margin: 0;
+  padding: 20px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+}
+.logo {
+  color: #ff6f91;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+
+nav a {
+  margin-left: 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+}
+
+/* 🌿 Title */
+h1 {
+  text-align: center;
+  color: #0077b6; /* calm blue */
+}
+
+/* 🌸 Section Cards */
+.section {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 20px auto;
+  width: 90%;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  border-top: 5px solid #ffafcc; /* pink accent line */
+}
+
+/* ✍️ Form Styling */
+input, textarea, button {
+  margin: 8px 0;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 15px;
+}
+
+button.btn {
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s;
+  border-radius: 8px;
+}
+
+button.btn:hover {
+  background-color: #005f8a;
+}
+
+/* 🩺 Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  padding: 10px;
+}
+
+th {
+  background-color: #caf0f8; /* light blue heading row */
+  color: #023e8a;
+}
+
+/* 🔗 Links */
+a {
+  color: #0077b6;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a.delete {
+  color: #e63946;
+}
+
+/* 📎 Preview Styling */
+iframe, img {
+  width: 100%;
+  max-height: 250px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+/* 🗑️ Delete Button */
+.delete-btn {
+  background-color: #ff5c8a;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background-color: #d6336c;
+}
+
+/* 💬 Responsive Adjustments */
+@media (max-width: 768px) {
+  .section {
+    width: 95%;
+    padding: 15px;
+  }
+
+  iframe, img {
+    max-height: 180px;
+  }
+
+  button.btn, .delete-btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,90 @@
+/* 🌈 Hero Page Styles */
+.hero-body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffd6e8 0%, #b5fffc 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+}
+
+header {
+  padding: 20px 50px;
+  text-align: left;
+}
+
+.logo {
+  color: #ff6f91;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 50px 60px;
+  flex-wrap: wrap;
+  animation: fadeIn 1.2s ease-in-out;
+}
+
+/* ✅ Text stays nicely in place */
+.hero-text {
+  max-width: 500px;
+  text-align: left;
+  margin-top: -400px; /* small upward shift */
+}
+
+.hero-text h2 {
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.hero-text p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 25px;
+}
+
+/* ✅ Only image moves slightly up */
+.hero-image img {
+  width: 350px;
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+  top: -200px; /* move image up slightly */
+}
+
+.buttons {
+  display: flex; 
+  gap: 15px;
+}
+.btn { 
+    text-decoration: none; 
+    padding: 12px 28px; 
+    border-radius: 25px;
+    background: #ff6f91;
+    color: white; 
+    font-weight: 600; 
+    box-shadow: 0 4px 10px rgba(255,111,145,0.3); 
+    transition: all 0.3s ease; 
+} 
+.btn:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 15px rgba(255,111,145,0.4); 
+} 
+.btn-outline {
+    background: none; 
+    border: 2px solid #ff6f91; 
+    color: #ff6f91;
+} 
+.btn-outline:hover {
+    background: #ff6f91; 
+    color: white; 
+}
